@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barra de Progreso - Santa Fe</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700&display=swap');
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background-color: #A2D6F9;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+  }
+  .barra {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(to top, #072AC8, #1E96FC);
+    border-radius: 3px;
+    transition: height 0.05s linear;
+  }
+  .porcentaje {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.5em;
+    color: #072AC8;
+    font-weight: bold;
+  }
+  .titulo {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2.2em;
+    color: #072AC8;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+  }
+  .nota {
+    position: absolute;
+    top: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1em;
+    color: #072AC8;
+    font-family: 'Nunito', sans-serif;
+  }
+</style>
+</head>
+<body>
+  <div class="barra" id="barra"></div>
+  <div class="porcentaje" id="porcentaje">0%</div>
+  <div class="titulo">Santa Fe</div>
+  <script>
+    let i = 0;
+    const barra = document.getElementById('barra');
+    const texto = document.getElementById('porcentaje');
+    const meta = 43.23;
+    const velocidad = 40;
+    const intervalo = setInterval(() => {
+      i += 0.41;
+      if (i > meta) {
+        i = meta;
+        clearInterval(intervalo);
+      }
+      barra.style.height = i + "%";
+      texto.textContent = i.toFixed(2) + "%";
+      texto.style.bottom = i + "%";
+    }, velocidad);
+  </script>
+</body>
+</html>
